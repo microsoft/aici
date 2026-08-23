@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
       with:
         submodules: true
     - run: rustup target add wasm32-wasi
-    - uses: hendrikmuhs/ccache-action@v1.2
-    - uses: Swatinem/rust-cache@v2
+    - uses: hendrikmuhs/ccache-action@5ebbd400eff9e74630f759d94ddd7b6c26299639 # v1.2.20
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
       with:
         cache-on-failure: true
     - name: Build aici_abi
@@ -47,7 +47,7 @@ jobs:
     - name: Release script
       run: ./scripts/release.sh --xz
     - name: Artifact upload
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: aicirt-xz
         path: target/dist/*.tar.xz

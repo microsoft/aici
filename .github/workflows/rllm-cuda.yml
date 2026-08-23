@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           submodules: true
       - run: sudo apt-get install ccache
@@ -31,7 +31,7 @@ jobs:
       - run: pip install torch==2.1.0
       - run: sudo df -h
 
-      - uses: Jimver/cuda-toolkit@v0.2.13
+      - uses: Jimver/cuda-toolkit@fa2b0757ef1718f09a7c44ed162b3acc24fdeaa7 # v0.2.13
         id: cuda-toolkit
         with:
           cuda: '12.3.2'
@@ -47,7 +47,7 @@ jobs:
 
       - run: strip target/release/rllm-cuda
       - name: Artifact upload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: rllm-cuda
           path: target/release/rllm-cuda
