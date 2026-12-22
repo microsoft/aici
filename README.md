@@ -122,6 +122,14 @@ You can also use a HuggingFace URL to `.gguf` file or a local path to a `.gguf` 
 
 You can find more details about `rllm-llamacpp` [here](rllm/rllm-llamacpp/README.md).
 
+By default, the server listens on `127.0.0.1`. To make it reachable from other machines,
+pass `--host 0.0.0.0`:
+
+    ./server.sh phi2 --host 0.0.0.0
+
+The HTTP interface is then served on all network interfaces (port 4242 by default;
+use `--port` to change it).
+
 The rLLM server provides a HTTP interface, utilized for configuration tasks and processing requests. You can also use this interface to promptly verify its status. For instance, if you open http://127.0.0.1:4242/v1/models, you should see:
 
 ```json
